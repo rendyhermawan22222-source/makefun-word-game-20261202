@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUNGWORD — Climb the Lexicon Spire</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app" aria-label="RUNGWORD: climb the Lexicon Spire by growing words one letter at a time">
+  <header id="hud">
+    <div class="hud-left">
+      <span class="hud-title">RUNGWORD</span>
+      <span class="hud-sub">The Lexicon Spire</span>
+    </div>
+    <div class="hud-mid">
+      <span id="hud-mode" class="hud-chip">SPIRE I</span>
+      <span id="hud-rung" class="hud-chip">RUNG 1 / 7</span>
+      <span id="hud-timer" class="hud-chip timer">TIME 60s</span>
+    </div>
+    <div class="hud-right">
+      <span class="hud-stat">SCORE <b id="hud-score">0</b></span>
+      <span class="hud-stat">BEST <b id="hud-best">0</b></span>
+      <span class="hud-stat">STREAK <b id="hud-streak">×1</b></span>
+      <span class="hud-stat">FOOTHOLDS <b id="hud-footholds">●●●</b></span>
+    </div>
+  </header>
+
+  <main id="field">
+    <section id="spire-col" aria-label="The spire">
+      <h2>THE SPIRE</h2>
+      <ol id="tower" reversed></ol>
+      <div id="climber-note">The climber waits at the foot of the spire.</div>
+    </section>
+
+    <section id="play-col" aria-label="Word rack">
+      <div id="rule-line">GROW the word: keep <b>every</b> letter you have, add <b>exactly one</b> new letter, spell a real word.</div>
+      <div id="rack-label">YOUR LETTERS — rearrange them, add one, climb</div>
+      <div id="rack"></div>
+      <div id="draft-row">
+        <div id="draft" aria-label="Your word in progress"></div>
+        <button id="btn-submit" type="button">CLIMB (Enter)</button>
+        <button id="btn-clear" type="button">CLEAR</button>
+      </div>
+      <div id="tools-row">
+        <button id="btn-hint" type="button">LANTERN <span id="hint-count">3</span> <em>(1)</em></button>
+        <button id="btn-shuffle" type="button">SHUFFLE <em>(3)</em></button>
+        <button id="btn-keystone" type="button">KEYSTONE <span id="key-count">0</span> <em>(2)</em></button>
+        <button id="btn-pause" type="button">PAUSE <em>(Esc)</em></button>
+        <button id="btn-sound" type="button">SOUND ON</button>
+      </div>
+      <div id="feedback" aria-live="polite"></div>
+    </section>
+
+    <aside id="side-col" aria-label="How to play and the lexicon">
+      <h2>HOW TO PLAY</h2>
+      <ol id="howto">
+        <li><b>Grow it by one letter:</b> use ALL its letters, in any order, plus ONE new letter.</li>
+        <li>Type the word (or click the tiles) and press <b>Enter</b>. A real word climbs you one rung.</li>
+        <li>A real word that doesn't grow cracks a foothold — you have <b>3</b>.</li>
+        <li>Climb in a row: your <b>streak</b> multiplies points up to ×3. Rare letters pay more.</li>
+        <li>Beat the <b>rung timer</b> for a time bonus. <b>1</b> lantern reveals a word; <b>2</b> keystone skips a rung.</li>
+      </ol>
+      <div id="lexicon-box">
+        <div>LEXICON <b id="lex-count">…</b> words</div>
+        <div>FROM HERE <b id="options-count">…</b> possible climbs</div>
+        <div>DAILY SPIRE <b id="daily-seed">…</b></div>
+      </div>
+      <div id="mode-row">
+        <button id="btn-mode-spire" type="button" class="mode-btn active">SPIRE</button>
+        <button id="btn-mode-endless" type="button" class="mode-btn">ENDLESS</button>
+        <button id="btn-mode-daily" type="button" class="mode-btn">DAILY</button>
+      </div>
+      <div id="twist-box">THE TWIST — every word you climb <i>is</i> your next word's letters. Your vocabulary is the rope.</div>
+    </aside>
+  </main>
+
+  <footer id="foot">
+    <span>Type letters · Enter to climb · Backspace to undo · 1 lantern · 3 shuffle · 2 keystone · Esc pause</span>
+    <span id="foot-status">A word game of anagram growth — 100% offline, no network.</span>
+  </footer>
+
+  <div id="overlay" class="hidden">
+    <div id="panel"></div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
